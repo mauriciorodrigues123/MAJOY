@@ -1,0 +1,129 @@
+/* ============================================================================
+   base.css — Reset, tipografia global e elementos de fundo
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* largura inclui padding e borda */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Números com largura fixa para alinhar valores financeiros */
+.cartao__valor,
+.tabela td,
+.grafico-rosca__centro strong,
+.valor-transacao {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+}
+
+/* ---------- Acessibilidade: foco visível ---------- */
+:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Classe utilitária para esconder elementos (usada pelas views) */
+.oculto {
+  display: none !important;
+}
+
+/* Texto alinhado à direita (números/ações na tabela) */
+.texto-direita {
+  text-align: right;
+}
+
+/* ---------- Textura de grão sutil sobre todo o fundo ---------- */
+.grao {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Brilhos radiais de fundo (atmosfera) ---------- */
+.fundo-luz {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 82% 8%, rgba(47, 191, 113, 0.16), transparent 60%),
+    radial-gradient(50% 50% at 8% 92%, rgba(232, 180, 76, 0.10), transparent 60%),
+    radial-gradient(70% 70% at 50% 0%, rgba(26, 51, 72, 0.55), transparent 70%);
+}
+
+/* ---------- Animação de entrada dos blocos ---------- */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,58 @@
+/* ============================================================================
+   variaveis.css — Tokens de design do app
+   Aqui ficam TODAS as variáveis de cor, tipografia, espaçamento e sombras.
+   Alterar uma variável aqui reflete em todo o projeto (fonte única de verdade).
+   ============================================================================ */
+
+:root {
+  /* ---------- Paleta "cara de gestão financeira" ---------- */
+  --cor-fundo: #0b1a2a;            /* fundo principal (azul-petróleo profundo) */
+  --cor-fundo-2: #0e2136;          /* variação do fundo para profundidade */
+  --cor-superficie: #142839;       /* cartões e blocos */
+  --cor-superficie-2: #1a3348;     /* superfície elevada / hover */
+  --cor-borda: #24455f;            /* borda sutil */
+  --cor-borda-forte: #34617f;      /* borda em destaque */
+
+  --cor-receita: #2fbf71;          /* verde esmeralda (entradas) */
+  --cor-receita-suave: rgba(47, 191, 113, 0.14);
+  --cor-despesa: #f25c6a;          /* coral/vermelho (saídas) */
+  --cor-despesa-suave: rgba(242, 92, 106, 0.14);
+  --cor-destaque: #e8b44c;         /* âmbar (números e realces) */
+  --cor-destaque-suave: rgba(232, 180, 76, 0.14);
+
+  --cor-texto: #e8eef5;            /* texto principal */
+  --cor-texto-suave: #8ca0b3;      /* texto secundário */
+  --cor-texto-tenue: #5f7688;      /* texto bem apagado */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-titulo: "Sora", system-ui, sans-serif;
+  --fonte-corpo: "Manrope", system-ui, sans-serif;
+
+  /* ---------- Raios de borda ---------- */
+  --raio-pequeno: 10px;
+  --raio-medio: 14px;
+  --raio-grande: 20px;
+  --raio-pilula: 999px;
+
+  /* ---------- Sombras em camadas (profundidade) ---------- */
+  --sombra-suave: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --sombra-forte: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+  /* ---------- Espaçamentos (múltiplos de 4) ---------- */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 20px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-10: 40px;
+
+  /* ---------- Transições ---------- */
+  --transicao-rapida: 140ms ease;
+  --transicao-padrao: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ---------- Layout ---------- */
+  --largura-barra-lateral: 260px;
+}

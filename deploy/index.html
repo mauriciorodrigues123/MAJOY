@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJOY · Gestão Financeira</title>
+  <meta name="description" content="MAJOY: aplicativo de gestão financeira pessoal para controlar receitas, despesas, metas e categorias." />
+
+  <!-- Favicon e ícones do app instalável -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icone-192.png" />
+  <link rel="apple-touch-icon" href="icons/icone-192.png" />
+
+  <!-- Metadados do app instalável (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b1a2a" />
+
+  <!-- Fontes locais (funcionam sem internet) -->
+  <link rel="stylesheet" href="css/fontes.css" />
+
+  <!-- Folhas de estilo do projeto (ordem: variáveis -> base -> layout -> componentes) -->
+  <link rel="stylesheet" href="css/variaveis.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/componentes.css" />
+</head>
+<body>
+  <!-- Textura de grão sutil aplicada sobre todo o fundo -->
+  <div class="grao" aria-hidden="true"></div>
+  <!-- Brilhos radiais do fundo -->
+  <div class="fundo-luz" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ============================ BARRA LATERAL ============================ -->
+    <aside class="barra-lateral" id="barraLateral">
+      <!-- Marca / logo -->
+      <div class="marca">
+        <span class="marca__simbolo">M</span>
+        <div class="marca__texto">
+          <strong>MAJOY</strong>
+          <small>Gestão Financeira</small>
+        </div>
+      </div>
+
+      <!-- Navegação principal entre as views -->
+      <nav class="navegacao" aria-label="Navegação principal">
+        <a class="navegacao__item" href="#painel" data-view="painel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6V11h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Painel</span>
+        </a>
+        <a class="navegacao__item" href="#transacoes" data-view="transacoes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3 1.4-1.4L20.8 8 15.4 13.4 14 12l3-3H4V7Zm16 10H7l3-3-1.4-1.4L3.2 16 8.6 21.4 10 20l-3-3h13v0Z"/></svg>
+          <span>Transações</span>
+        </a>
+        <a class="navegacao__item" href="#metas" data-view="metas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2Zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4V6Zm0 4a2 2 0 1 0 2 2h-2v-2Z"/></svg>
+          <span>Metas</span>
+        </a>
+        <a class="navegacao__item" href="#categorias" data-view="categorias">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 0h8v8h-8v-8Z"/></svg>
+          <span>Categorias</span>
+        </a>
+      </nav>
+
+      <!-- Conta do usuário logado: nome, trocar senha e sair -->
+      <div class="conta">
+        <div class="conta__info">
+          <span class="conta__avatar" id="contaAvatar">?</span>
+          <div class="conta__texto">
+            <strong id="contaNome">—</strong>
+            <small id="contaUsuario">—</small>
+          </div>
+        </div>
+        <div class="conta__acoes">
+          <button class="botao botao--fantasma botao--bloco" id="btnTrocarSenha" type="button">Trocar senha</button>
+          <button class="botao botao--fantasma botao--bloco" id="btnSair" type="button">Sair</button>
+        </div>
+      </div>
+
+      <!-- Ações de dados (exportar / importar backup) -->
+      <div class="barra-lateral__rodape">
+        <button class="botao botao--fantasma botao--bloco" id="btnExportar" type="button">Exportar dados</button>
+        <button class="botao botao--fantasma botao--bloco" id="btnImportar" type="button">Importar backup</button>
+        <!-- input de arquivo escondido usado pela importação -->
+        <input type="file" id="inputImportar" accept="application/json" hidden />
+      </div>
+    </aside>
+
+    <!-- ============================ CONTEÚDO ============================ -->
+    <main class="conteudo">
+      <!-- Topo com título da página, seletor de mês e botão de ação -->
+      <header class="topo">
+        <div class="topo__esquerda">
+          <!-- botão hambúrguer (visível só no mobile) -->
+          <button class="botao-icone topo__menu" id="btnMenu" type="button" aria-label="Abrir menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+          </button>
+          <div>
+            <h1 class="topo__titulo" id="tituloPagina">Painel</h1>
+            <p class="topo__subtitulo" id="subtituloPagina">Resumo da sua situação financeira</p>
+          </div>
+        </div>
+        <div class="topo__direita">
+          <!-- Seletor de mês de referência (afeta o painel) -->
+          <label class="campo-mes">
+            <span class="campo-mes__rotulo">Mês</span>
+            <input type="month" id="mesReferencia" class="campo-mes__input" />
+          </label>
+          <button class="botao botao--primario" id="btnNovaTransacaoTopo" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+            Nova transação
+          </button>
+        </div>
+      </header>
+
+      <!-- ------------------------------ VIEW: PAINEL ------------------------------ -->
+      <section class="view" id="view-painel">
+        <!-- Cartões de resumo -->
+        <div class="grade-resumo">
+          <article class="cartao cartao--saldo" style="--atraso:0ms">
+            <header class="cartao__cabecalho">
+              <span class="cartao__rotulo">Saldo atual</span>
+              <span class="cartao__icone">◈</span>
+            </header>
+            <strong class="cartao__valor" id="resumoSaldo">R$ 0,00</strong>
+            <span class="variacao" id="resumoSaldoVariacao">—</span>
+          </article>
+
+          <article class="cartao" style="--atraso:80ms">
+            <header class="cartao__cabecalho">
+              <span class="cartao__rotulo">Receitas do mês</span>
+              <span class="cartao__icone cartao__icone--receita">↑</span>
+            </header>
+            <strong class="cartao__valor cartao__valor--receita" id="resumoReceitas">R$ 0,00</strong>
+            <span class="variacao" id="resumoReceitasVariacao">—</span>
+          </article>
+
+          <article class="cartao" style="--atraso:160ms">
+            <header class="cartao__cabecalho">
+              <span class="cartao__rotulo">Despesas do mês</span>
+              <span class="cartao__icone cartao__icone--despesa">↓</span>
+            </header>
+            <strong class="cartao__valor cartao__valor--despesa" id="resumoDespesas">R$ 0,00</strong>
+            <span class="variacao" id="resumoDespesasVariacao">—</span>
+          </article>
+
+          <article class="cartao" style="--atraso:240ms">
+            <header class="cartao__cabecalho">
+              <span class="cartao__rotulo">Taxa de poupança</span>
+              <span class="cartao__icone">%</span>
+            </header>
+            <strong class="cartao__valor" id="resumoTaxa">0%</strong>
+            <span class="variacao" id="resumoTaxaTexto">do que entrou, sobrou neste mês</span>
+          </article>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="grade-graficos">
+          <article class="painel-bloco">
+            <header class="painel-bloco__cabecalho">
+              <h2 class="painel-bloco__titulo">Despesas por categoria</h2>
+              <span class="painel-bloco__dica">Mês selecionado</span>
+            </header>
+            <div class="grafico-rosca" id="graficoRosca">
+              <canvas id="canvasRosca" width="320" height="320" aria-label="Gráfico de despesas por categoria"></canvas>
+              <div class="grafico-rosca__centro">
+                <small>Total</small>
+                <strong id="roscaTotal">R$ 0,00</strong>
+              </div>
+            </div>
+            <ul class="legenda" id="legendaRosca"></ul>
+          </article>
+
+          <article class="painel-bloco">
+            <header class="painel-bloco__cabecalho">
+              <h2 class="painel-bloco__titulo">Fluxo dos últimos 6 meses</h2>
+              <span class="painel-bloco__dica">Receitas × Despesas</span>
+            </header>
+            <canvas id="canvasBarras" class="grafico-barras" height="300" aria-label="Gráfico de fluxo mensal"></canvas>
+          </article>
+        </div>
+
+        <!-- Últimas transações -->
+        <article class="painel-bloco">
+          <header class="painel-bloco__cabecalho">
+            <h2 class="painel-bloco__titulo">Últimas transações</h2>
+            <a class="link-seta" href="#transacoes">Ver todas →</a>
+          </header>
+          <ul class="lista-transacoes" id="ultimasTransacoes"></ul>
+        </article>
+      </section>
+
+      <!-- ------------------------------ VIEW: TRANSAÇÕES ------------------------------ -->
+      <section class="view oculto" id="view-transacoes">
+        <!-- Barra de filtros e busca -->
+        <div class="barra-filtros">
+          <div class="campo-busca">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
+            <input type="search" id="transBusca" placeholder="Buscar por descrição..." aria-label="Buscar transação" />
+          </div>
+          <select id="transFiltroTipo" class="campo-select" aria-label="Filtrar por tipo">
+            <option value="todos">Todos os tipos</option>
+            <option value="receita">Receitas</option>
+            <option value="despesa">Despesas</option>
+          </select>
+          <select id="transFiltroCategoria" class="campo-select" aria-label="Filtrar por categoria">
+            <option value="todas">Todas as categorias</option>
+          </select>
+          <button class="botao botao--primario" id="btnNovaTransacao" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+            Adicionar
+          </button>
+        </div>
+
+        <!-- Tabela de transações -->
+        <div class="tabela-wrapper">
+          <table class="tabela" id="tabelaTransacoes">
+            <thead>
+              <tr>
+                <th data-ordenar="descricao">Descrição</th>
+                <th data-ordenar="categoria">Categoria</th>
+                <th data-ordenar="data">Data</th>
+                <th data-ordenar="valor" class="texto-direita">Valor</th>
+                <th class="texto-direita">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpoTransacoes"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ------------------------------ VIEW: METAS ------------------------------ -->
+      <section class="view oculto" id="view-metas">
+        <div class="barra-acoes">
+          <p class="barra-acoes__texto" id="resumoMetasTexto">Defina objetivos e acompanhe seu progresso.</p>
+          <button class="botao botao--primario" id="btnNovaMeta" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+            Nova meta
+          </button>
+        </div>
+        <div class="grade-metas" id="gradeMetas"></div>
+      </section>
+
+      <!-- ------------------------------ VIEW: CATEGORIAS ------------------------------ -->
+      <section class="view oculto" id="view-categorias">
+        <div class="barra-acoes">
+          <p class="barra-acoes__texto">Organize suas categorias de receita e despesa.</p>
+          <button class="botao botao--primario" id="btnNovaCategoria" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+            Nova categoria
+          </button>
+        </div>
+        <div class="grade-categorias">
+          <div class="coluna-categorias">
+            <h2 class="titulo-secao">Receitas</h2>
+            <div class="lista-categorias" id="listaCategoriasReceita"></div>
+          </div>
+          <div class="coluna-categorias">
+            <h2 class="titulo-secao">Despesas</h2>
+            <div class="lista-categorias" id="listaCategoriasDespesa"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================ MODAL: TRANSAÇÃO ============================ -->
+  <div class="modal-fundo" id="modalTransacao" role="dialog" aria-modal="true" aria-labelledby="tituloModalTransacao">
+    <div class="modal">
+      <header class="modal__cabecalho">
+        <h2 class="modal__titulo" id="tituloModalTransacao">Nova transação</h2>
+        <button class="botao-icone" data-fechar-modal type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+        </button>
+      </header>
+      <form class="formulario" id="formTransacao" novalidate>
+        <input type="hidden" id="transId" />
+        <!-- Alternador de tipo (receita / despesa) -->
+        <div class="alternador" role="radiogroup" aria-label="Tipo de transação">
+          <button type="button" class="alternador__opcao" data-tipo="receita">Receita</button>
+          <button type="button" class="alternador__opcao is-ativo" data-tipo="despesa">Despesa</button>
+        </div>
+        <input type="hidden" id="transTipo" value="despesa" />
+
+        <div class="campo">
+          <label for="transDescricao">Descrição</label>
+          <input type="text" id="transDescricao" placeholder="Ex.: Supermercado" required />
+        </div>
+
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="transValor">Valor (R$)</label>
+            <input type="number" id="transValor" step="0.01" min="0" placeholder="0,00" required />
+          </div>
+          <div class="campo">
+            <label for="transData">Data</label>
+            <input type="date" id="transData" required />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="transCategoria">Categoria</label>
+          <select id="transCategoria" required></select>
+        </div>
+
+        <footer class="modal__rodape">
+          <button type="button" class="botao botao--fantasma" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao--primario">Salvar transação</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL: META ============================ -->
+  <div class="modal-fundo" id="modalMeta" role="dialog" aria-modal="true" aria-labelledby="tituloModalMeta">
+    <div class="modal">
+      <header class="modal__cabecalho">
+        <h2 class="modal__titulo" id="tituloModalMeta">Nova meta</h2>
+        <button class="botao-icone" data-fechar-modal type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+        </button>
+      </header>
+      <form class="formulario" id="formMeta" novalidate>
+        <input type="hidden" id="metaId" />
+        <div class="campo">
+          <label for="metaNome">Nome da meta</label>
+          <input type="text" id="metaNome" placeholder="Ex.: Reserva de emergência" required />
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="metaAlvo">Valor alvo (R$)</label>
+            <input type="number" id="metaAlvo" step="0.01" min="0" placeholder="0,00" required />
+          </div>
+          <div class="campo">
+            <label for="metaAtual">Já guardado (R$)</label>
+            <input type="number" id="metaAtual" step="0.01" min="0" placeholder="0,00" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="metaPrazo">Prazo</label>
+          <input type="date" id="metaPrazo" />
+        </div>
+        <footer class="modal__rodape">
+          <button type="button" class="botao botao--fantasma" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao--primario">Salvar meta</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL: CATEGORIA ============================ -->
+  <div class="modal-fundo" id="modalCategoria" role="dialog" aria-modal="true" aria-labelledby="tituloModalCategoria">
+    <div class="modal">
+      <header class="modal__cabecalho">
+        <h2 class="modal__titulo" id="tituloModalCategoria">Nova categoria</h2>
+        <button class="botao-icone" data-fechar-modal type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+        </button>
+      </header>
+      <form class="formulario" id="formCategoria" novalidate>
+        <input type="hidden" id="categoriaId" />
+        <div class="campo">
+          <label for="categoriaNome">Nome</label>
+          <input type="text" id="categoriaNome" placeholder="Ex.: Transporte" required />
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="categoriaTipo">Tipo</label>
+            <select id="categoriaTipo">
+              <option value="despesa">Despesa</option>
+              <option value="receita">Receita</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="categoriaIcone">Ícone (emoji)</label>
+            <input type="text" id="categoriaIcone" maxlength="2" placeholder="🚌" />
+          </div>
+        </div>
+        <div class="campo">
+          <label for="categoriaCor">Cor</label>
+          <input type="color" id="categoriaCor" value="#2FBF71" />
+        </div>
+        <footer class="modal__rodape">
+          <button type="button" class="botao botao--fantasma" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao--primario">Salvar categoria</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL: TROCAR SENHA ============================ -->
+  <div class="modal-fundo" id="modalTrocarSenha" role="dialog" aria-modal="true" aria-labelledby="tituloModalTrocarSenha">
+    <div class="modal modal--pequeno">
+      <header class="modal__cabecalho">
+        <h2 class="modal__titulo" id="tituloModalTrocarSenha">Trocar senha</h2>
+        <button class="botao-icone" data-fechar-modal type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+        </button>
+      </header>
+      <form class="formulario" id="formTrocarSenha" novalidate>
+        <p class="formulario__ajuda">Alterando a senha de <strong id="trocarSenhaUsuario">—</strong>.</p>
+        <div class="campo">
+          <label for="senhaAtual">Senha atual</label>
+          <input type="password" id="senhaAtual" autocomplete="current-password" required />
+        </div>
+        <div class="campo">
+          <label for="senhaNova">Nova senha</label>
+          <input type="password" id="senhaNova" minlength="4" autocomplete="new-password" placeholder="Mínimo de 4 caracteres" required />
+        </div>
+        <div class="campo">
+          <label for="senhaConfirma">Confirmar nova senha</label>
+          <input type="password" id="senhaConfirma" autocomplete="new-password" required />
+        </div>
+        <footer class="modal__rodape">
+          <button type="button" class="botao botao--fantasma" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao--primario">Salvar nova senha</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ MODAL: REDEFINIR SENHA (esqueci) ============================ -->
+  <div class="modal-fundo" id="modalRedefinirSenha" role="dialog" aria-modal="true" aria-labelledby="tituloModalRedefinirSenha">
+    <div class="modal modal--pequeno">
+      <header class="modal__cabecalho">
+        <h2 class="modal__titulo" id="tituloModalRedefinirSenha">Redefinir senha</h2>
+        <button class="botao-icone" data-fechar-modal type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6 6.4 5Z"/></svg>
+        </button>
+      </header>
+      <form class="formulario" id="formRedefinirSenha" novalidate>
+        <p class="formulario__ajuda">
+          Escolha o usuário para voltar a senha ao padrão <strong>majoy123</strong>.
+          Depois, entre e troque por uma senha sua.
+        </p>
+        <div class="campo">
+          <label for="redefinirUsuario">Usuário</label>
+          <select id="redefinirUsuario"></select>
+        </div>
+        <footer class="modal__rodape">
+          <button type="button" class="botao botao--fantasma" data-fechar-modal>Cancelar</button>
+          <button type="submit" class="botao botao--primario">Redefinir senha</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================ TELA DE LOGIN ============================ -->
+  <div class="tela-login" id="telaLogin">
+    <div class="tela-login__card">
+      <div class="marca marca--destaque">
+        <span class="marca__simbolo">M</span>
+        <div class="marca__texto">
+          <strong>MAJOY</strong>
+          <small>Gestão Financeira</small>
+        </div>
+      </div>
+
+      <h1 class="tela-login__titulo">Bem-vindo de volta</h1>
+      <p class="tela-login__subtitulo">Entre com seu usuário para acessar suas finanças.</p>
+
+      <form class="formulario" id="formLogin" novalidate>
+        <div class="campo">
+          <label for="loginUsuario">Usuário</label>
+          <select id="loginUsuario"></select>
+        </div>
+        <div class="campo">
+          <label for="loginSenha">Senha</label>
+          <div class="campo-senha">
+            <input type="password" id="loginSenha" autocomplete="current-password" placeholder="Digite sua senha" required />
+            <button type="button" class="btn-olho" id="btnVerSenhaLogin" aria-label="Mostrar ou ocultar a senha">Ver</button>
+          </div>
+        </div>
+        <p class="erro-login" id="erroLogin" hidden></p>
+        <button type="submit" class="botao botao--primario botao--bloco" id="btnEntrar">Entrar</button>
+      </form>
+
+      <div class="tela-login__rodape">
+        <button type="button" class="link-botao" id="btnEsqueciSenha">Esqueci minha senha</button>
+      </div>
+
+      <p class="tela-login__dica">Primeiro acesso? A senha inicial é <strong>majoy123</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Área onde as notificações (toasts) aparecem -->
+  <div class="area-toasts" id="areaToasts" aria-live="polite"></div>
+
+  <!-- Script principal (ES module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1098 @@
+/* ============================================================================
+   componentes.css — Componentes visuais reutilizáveis
+   Cartões, botões, tabela, formulários, modais, gráficos e notificações.
+   ============================================================================ */
+
+/* ============================ BOTÕES ============================ */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  padding: 10px var(--esp-4);
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: transform var(--transicao-rapida), background var(--transicao-rapida),
+    box-shadow var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.botao svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.botao--bloco {
+  width: 100%;
+}
+
+/* Botão principal (verde) */
+.botao--primario {
+  color: #06131f;
+  background: linear-gradient(135deg, var(--cor-receita), #35d383);
+  box-shadow: 0 6px 18px rgba(47, 191, 113, 0.28);
+}
+
+.botao--primario:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(47, 191, 113, 0.4);
+}
+
+.botao--primario:active {
+  transform: translateY(0);
+}
+
+/* Botão fantasma (borda sutil) */
+.botao--fantasma {
+  color: var(--cor-texto-suave);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--cor-borda);
+}
+
+.botao--fantasma:hover {
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--cor-borda-forte);
+}
+
+/* Botão apenas de ícone */
+.botao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto-suave);
+  transition: background var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.botao-icone svg {
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.botao-icone:hover {
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Botão pequeno usado nas ações da tabela */
+.botao-acao {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto-tenue);
+  transition: background var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.botao-acao svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.botao-acao:hover {
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.botao-acao--excluir:hover {
+  color: var(--cor-despesa);
+  background: var(--cor-despesa-suave);
+}
+
+/* ============================ CARTÕES ============================ */
+.cartao {
+  position: relative;
+  padding: var(--esp-5);
+  border-radius: var(--raio-grande);
+  background: linear-gradient(160deg, var(--cor-superficie), rgba(20, 40, 57, 0.6));
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-media);
+  overflow: hidden;
+  animation: surgir 460ms var(--transicao-padrao) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+/* Brilho sutil no topo do cartão */
+.cartao::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+}
+
+.cartao--saldo {
+  background: linear-gradient(150deg, rgba(232, 180, 76, 0.16), rgba(20, 40, 57, 0.7));
+  border-color: rgba(232, 180, 76, 0.35);
+}
+
+.cartao__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--esp-4);
+}
+
+.cartao__rotulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.cartao__icone {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  background: var(--cor-destaque-suave);
+}
+
+.cartao__icone--receita {
+  color: var(--cor-receita);
+  background: var(--cor-receita-suave);
+}
+
+.cartao__icone--despesa {
+  color: var(--cor-despesa);
+  background: var(--cor-despesa-suave);
+}
+
+.cartao__valor {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.cartao__valor--receita {
+  color: var(--cor-receita);
+}
+
+.cartao__valor--despesa {
+  color: var(--cor-despesa);
+}
+
+/* Texto de variação (comparação com mês anterior) */
+.variacao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  margin-top: var(--esp-2);
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.variacao.is-alta {
+  color: var(--cor-receita);
+}
+
+.variacao.is-baixa {
+  color: var(--cor-despesa);
+}
+
+/* ============================ BLOCOS DO PAINEL ============================ */
+.painel-bloco {
+  padding: var(--esp-6);
+  border-radius: var(--raio-grande);
+  background: linear-gradient(160deg, var(--cor-superficie), rgba(20, 40, 57, 0.55));
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-media);
+  animation: surgir 500ms var(--transicao-padrao) both;
+}
+
+.painel-bloco__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-5);
+}
+
+.painel-bloco__titulo {
+  font-size: 1.05rem;
+}
+
+.painel-bloco__dica {
+  color: var(--cor-texto-tenue);
+  font-size: 0.78rem;
+}
+
+.link-seta {
+  color: var(--cor-receita);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color var(--transicao-rapida);
+}
+
+.link-seta:hover {
+  color: #35d383;
+}
+
+/* ============================ GRÁFICO DE ROSCA ============================ */
+.grafico-rosca {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: var(--esp-2) auto var(--esp-5);
+  max-width: 280px;
+}
+
+.grafico-rosca canvas {
+  width: 100%;
+  height: auto;
+}
+
+.grafico-rosca__centro {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.grafico-rosca__centro small {
+  color: var(--cor-texto-suave);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.grafico-rosca__centro strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Gráfico de barras ocupa a largura toda do bloco */
+.grafico-barras {
+  width: 100%;
+  height: 300px;
+}
+
+/* ---------- Legenda do gráfico ---------- */
+.legenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.legenda__item {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-size: 0.86rem;
+}
+
+.legenda__cor {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legenda__nome {
+  flex: 1;
+  color: var(--cor-texto-suave);
+}
+
+.legenda__valor {
+  font-weight: 600;
+}
+
+/* ============================ LISTA / TABELA ============================ */
+.lista-transacoes {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Linha da lista (usada nas últimas transações) */
+.linha-transacao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-3) 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.linha-transacao:last-child {
+  border-bottom: none;
+}
+
+.linha-transacao__icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--raio-pequeno);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.linha-transacao__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.linha-transacao__nome {
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linha-transacao__meta {
+  color: var(--cor-texto-tenue);
+  font-size: 0.78rem;
+}
+
+.valor-transacao {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.valor-transacao--receita {
+  color: var(--cor-receita);
+}
+
+.valor-transacao--despesa {
+  color: var(--cor-despesa);
+}
+
+/* Lista vazia */
+.estado-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-8) var(--esp-4);
+  text-align: center;
+  color: var(--cor-texto-tenue);
+}
+
+.estado-vazio__emoji {
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+/* ---------- Tabela de transações ---------- */
+.tabela-wrapper {
+  border-radius: var(--raio-grande);
+  border: 1px solid var(--cor-borda);
+  background: linear-gradient(160deg, var(--cor-superficie), rgba(20, 40, 57, 0.5));
+  box-shadow: var(--sombra-media);
+  overflow: hidden;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela thead th {
+  padding: var(--esp-4);
+  text-align: left;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-tenue);
+  background: rgba(11, 26, 42, 0.5);
+  border-bottom: 1px solid var(--cor-borda);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tabela thead th:hover {
+  color: var(--cor-texto-suave);
+}
+
+.tabela tbody td {
+  padding: var(--esp-4);
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.tabela tbody tr {
+  transition: background var(--transicao-rapida);
+}
+
+.tabela tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.celula-descricao {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  font-weight: 600;
+}
+
+/* Emblema de categoria */
+.emblema-categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: 4px var(--esp-3);
+  border-radius: var(--raio-pilula);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.acoes-tabela {
+  display: inline-flex;
+  gap: var(--esp-1);
+  justify-content: flex-end;
+}
+
+/* ============================ FORMULÁRIOS ============================ */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.campo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo-mes__input,
+.campo-select {
+  width: 100%;
+  padding: 11px var(--esp-3);
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--cor-borda);
+  background: rgba(11, 26, 42, 0.6);
+  color: var(--cor-texto);
+  transition: border-color var(--transicao-rapida), background var(--transicao-rapida);
+}
+
+.campo input::placeholder {
+  color: var(--cor-texto-tenue);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo-select:focus {
+  outline: none;
+  border-color: var(--cor-receita);
+  background: rgba(11, 26, 42, 0.9);
+}
+
+/* Corrige o ícone do seletor de data/mês que fica escuro no fundo escuro */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+input[type="color"] {
+  padding: 4px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-4);
+}
+
+/* Campo de mês no topo */
+.campo-mes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.campo-mes__rotulo {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-tenue);
+}
+
+.campo-mes__input {
+  width: auto;
+  padding: 8px var(--esp-3);
+}
+
+.campo-select {
+  width: auto;
+  min-width: 160px;
+  cursor: pointer;
+}
+
+/* Campo de busca com ícone */
+.campo-busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-busca svg {
+  position: absolute;
+  left: var(--esp-3);
+  width: 18px;
+  height: 18px;
+  fill: var(--cor-texto-tenue);
+  pointer-events: none;
+}
+
+.campo-busca input {
+  width: 100%;
+  padding: 11px var(--esp-3) 11px calc(var(--esp-3) + 26px);
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--cor-borda);
+  background: rgba(11, 26, 42, 0.6);
+  color: var(--cor-texto);
+}
+
+.campo-busca input:focus {
+  outline: none;
+  border-color: var(--cor-receita);
+}
+
+/* ---------- Alternador de tipo (receita/despesa) ---------- */
+.alternador {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border-radius: var(--raio-medio);
+  background: rgba(11, 26, 42, 0.6);
+  border: 1px solid var(--cor-borda);
+}
+
+.alternador__opcao {
+  padding: 9px;
+  border-radius: var(--raio-pequeno);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--cor-texto-suave);
+  transition: color var(--transicao-rapida), background var(--transicao-rapida);
+}
+
+.alternador__opcao.is-ativo {
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+  box-shadow: var(--sombra-suave);
+}
+
+/* Cor específica ao selecionar cada tipo */
+.alternador__opcao[data-tipo="receita"].is-ativo {
+  color: var(--cor-receita);
+  background: var(--cor-receita-suave);
+}
+
+.alternador__opcao[data-tipo="despesa"].is-ativo {
+  color: var(--cor-despesa);
+  background: var(--cor-despesa-suave);
+}
+
+/* ============================ METAS ============================ */
+.cartao-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  padding: var(--esp-5);
+  border-radius: var(--raio-grande);
+  background: linear-gradient(160deg, var(--cor-superficie), rgba(20, 40, 57, 0.55));
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-media);
+  animation: surgir 420ms var(--transicao-padrao) both;
+}
+
+.cartao-meta__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.cartao-meta__nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.cartao-meta__prazo {
+  color: var(--cor-texto-tenue);
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.cartao-meta__valores {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.cartao-meta__atual {
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.cartao-meta__alvo {
+  color: var(--cor-texto-tenue);
+}
+
+/* Barra de progresso */
+.barra-progresso {
+  position: relative;
+  height: 10px;
+  border-radius: var(--raio-pilula);
+  background: rgba(11, 26, 42, 0.7);
+  overflow: hidden;
+}
+
+.barra-progresso__preenchimento {
+  height: 100%;
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(90deg, var(--cor-receita), var(--cor-destaque));
+  width: 0;
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.barra-progresso__percentual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #06131f;
+}
+
+.cartao-meta__acoes {
+  display: flex;
+  gap: var(--esp-2);
+  justify-content: flex-end;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: var(--esp-3);
+}
+
+/* ============================ CATEGORIAS ============================ */
+.titulo-secao {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-texto-tenue);
+  margin-bottom: var(--esp-3);
+}
+
+.lista-categorias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.item-categoria {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border-radius: var(--raio-medio);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  transition: border-color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.item-categoria:hover {
+  border-color: var(--cor-borda-forte);
+  transform: translateX(3px);
+}
+
+.item-categoria__icone {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--raio-pequeno);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.item-categoria__nome {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.item-categoria__total {
+  color: var(--cor-texto-tenue);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+/* ============================ MODAIS ============================ */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-4);
+  background: rgba(4, 12, 20, 0.7);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transicao-padrao);
+}
+
+.modal-fundo.is-aberto {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  border-radius: var(--raio-grande);
+  background: linear-gradient(160deg, #16293b, #0f2133);
+  border: 1px solid var(--cor-borda-forte);
+  box-shadow: var(--sombra-forte);
+  transform: translateY(16px) scale(0.98);
+  transition: transform var(--transicao-padrao);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modal-fundo.is-aberto .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-5) var(--esp-6);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal__titulo {
+  font-size: 1.15rem;
+}
+
+.modal .formulario {
+  padding: var(--esp-6);
+}
+
+.modal__rodape {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+/* ============================ NOTIFICAÇÕES (TOASTS) ============================ */
+.area-toasts {
+  position: fixed;
+  right: var(--esp-6);
+  bottom: var(--esp-6);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  max-width: 340px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-medio);
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda-forte);
+  box-shadow: var(--sombra-forte);
+  font-size: 0.88rem;
+  animation: surgir 260ms var(--transicao-padrao) both;
+}
+
+.toast::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--cor-destaque);
+}
+
+.toast--sucesso::before {
+  background: var(--cor-receita);
+}
+
+.toast--erro::before {
+  background: var(--cor-despesa);
+}
+
+/* ============================ RESPONSIVIDADE ============================ */
+@media (max-width: 760px) {
+  .linha-campos {
+    grid-template-columns: 1fr;
+  }
+
+  /* No mobile transformamos a tabela em cartões empilhados */
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela tbody tr {
+    padding: var(--esp-3);
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  .tabela tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    padding: var(--esp-2) 0;
+    border: none;
+    text-align: right;
+  }
+
+  /* Rótulo à esquerda de cada célula (equivalente ao cabeçalho) */
+  .tabela tbody td::before {
+    content: attr(data-rotulo);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cor-texto-tenue);
+  }
+
+  .acoes-tabela {
+    justify-content: flex-end;
+  }
+}
+
+/* ============================ BLOCO DE CONTA (sidebar) ============================ */
+.conta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border-radius: var(--raio-medio);
+  background: rgba(11, 26, 42, 0.5);
+  border: 1px solid var(--cor-borda);
+}
+
+.conta__info {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+/* Avatar com a inicial do usuário */
+.conta__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  color: #06131f;
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-receita));
+}
+
+.conta__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.conta__texto strong {
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conta__texto small {
+  color: var(--cor-texto-tenue);
+  font-size: 0.74rem;
+}
+
+.conta__acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+/* ============================ TELA DE LOGIN ============================ */
+.tela-login {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--esp-4);
+  overflow-y: auto;
+  background:
+    radial-gradient(60% 55% at 80% 8%, rgba(47, 191, 113, 0.18), transparent 60%),
+    radial-gradient(50% 50% at 8% 95%, rgba(232, 180, 76, 0.12), transparent 60%),
+    linear-gradient(160deg, #0b1a2a, #091521);
+}
+
+.tela-login__card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--esp-8);
+  border-radius: var(--raio-grande);
+  background: linear-gradient(160deg, #16293b, #0f2133);
+  border: 1px solid var(--cor-borda-forte);
+  box-shadow: var(--sombra-forte);
+  animation: surgir 460ms var(--transicao-padrao) both;
+}
+
+.tela-login__titulo {
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-top: var(--esp-6);
+}
+
+.tela-login__subtitulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin: var(--esp-1) 0 var(--esp-6);
+}
+
+.tela-login__rodape {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--esp-4);
+}
+
+.tela-login__dica {
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-borda);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cor-texto-tenue);
+}
+
+.tela-login__dica strong {
+  color: var(--cor-destaque);
+}
+
+/* Marca em destaque (usada na tela de login) */
+.marca--destaque .marca__simbolo {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--raio-medio);
+  font-size: 1.5rem;
+}
+
+.marca--destaque .marca__texto strong {
+  font-size: 1.35rem;
+}
+
+/* ---------- Campo de senha com botão "Ver" ---------- */
+.campo-senha {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-senha input {
+  padding-right: 64px;
+}
+
+.btn-olho {
+  position: absolute;
+  right: 6px;
+  padding: 6px 10px;
+  border-radius: var(--raio-pequeno);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  transition: color var(--transicao-rapida), background var(--transicao-rapida);
+}
+
+.btn-olho:hover {
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Mensagem de erro do login ---------- */
+.erro-login {
+  padding: var(--esp-3);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-despesa-suave);
+  color: var(--cor-despesa);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Botão em formato de link ---------- */
+.link-botao {
+  color: var(--cor-destaque);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.link-botao:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Modal menor (trocar/redefinir senha) ---------- */
+.modal--pequeno {
+  max-width: 420px;
+}
+
+/* Texto de ajuda dentro de formulários */
+.formulario__ajuda {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: calc(-1 * var(--esp-1));
+}

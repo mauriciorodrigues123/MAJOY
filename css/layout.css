@@ -1,0 +1,319 @@
+/* ============================================================================
+   layout.css — Estrutura geral: barra lateral, topo e áreas de conteúdo
+   ============================================================================ */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--largura-barra-lateral) 1fr;
+  min-height: 100vh;
+}
+
+/* ============================ BARRA LATERAL ============================ */
+.barra-lateral {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: var(--esp-6) var(--esp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+  background: linear-gradient(180deg, rgba(20, 40, 57, 0.9), rgba(11, 26, 42, 0.85));
+  border-right: 1px solid var(--cor-borda);
+  backdrop-filter: blur(8px);
+  z-index: 40;
+}
+
+/* ---------- Marca ---------- */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.marca__simbolo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--raio-medio);
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #06131f;
+  background: linear-gradient(135deg, var(--cor-destaque), var(--cor-receita));
+  box-shadow: 0 6px 18px rgba(47, 191, 113, 0.3);
+}
+
+.marca__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.marca__texto strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.marca__texto small {
+  color: var(--cor-texto-suave);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Navegação ---------- */
+.navegacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  flex: 1;
+}
+
+.navegacao__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: 11px var(--esp-3);
+  border-radius: var(--raio-pequeno);
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color var(--transicao-rapida), background var(--transicao-rapida);
+}
+
+.navegacao__item svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  opacity: 0.85;
+}
+
+.navegacao__item:hover {
+  color: var(--cor-texto);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Item ativo: barra colorida à esquerda + fundo destacado */
+.navegacao__item.is-ativo {
+  color: var(--cor-texto);
+  background: var(--cor-superficie-2);
+}
+
+.navegacao__item.is-ativo::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--esp-5) + 1px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 22px;
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(180deg, var(--cor-receita), var(--cor-destaque));
+}
+
+.navegacao__item.is-ativo svg {
+  color: var(--cor-receita);
+  opacity: 1;
+}
+
+/* ---------- Rodapé da barra (export/import) ---------- */
+.barra-lateral__rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* ============================ CONTEÚDO ============================ */
+.conteudo {
+  padding: var(--esp-8) var(--esp-10) var(--esp-10);
+  max-width: 1360px;
+  width: 100%;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-6);
+  margin-bottom: var(--esp-8);
+  flex-wrap: wrap;
+}
+
+.topo__esquerda {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+}
+
+.topo__titulo {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.topo__subtitulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.topo__direita {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+/* botão hambúrguer (só aparece no mobile) */
+.topo__menu {
+  display: none;
+}
+
+/* ---------- Views ---------- */
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-6);
+  animation: surgir 380ms var(--transicao-padrao) both;
+}
+
+/* ---------- Grades de resumo ---------- */
+.grade-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--esp-5);
+}
+
+.grade-graficos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--esp-5);
+}
+
+/* ---------- Grade de metas ---------- */
+.grade-metas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--esp-5);
+}
+
+/* ---------- Grade de faturas de cartão ---------- */
+.grade-faturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--esp-5);
+}
+
+.grade-categorias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-6);
+}
+
+/* ---------- Barra de filtros (transações) ---------- */
+.barra-filtros {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+}
+
+.campo-busca {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ---------- Barra de ações (metas/categorias) ---------- */
+.barra-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+}
+
+.barra-acoes__texto {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
+}
+
+/* ============================ RESPONSIVIDADE ============================ */
+@media (max-width: 1080px) {
+  .grade-resumo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grade-graficos {
+    grid-template-columns: 1fr;
+  }
+  .conteudo {
+    padding: var(--esp-6);
+  }
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  /* Barra lateral vira gaveta que desliza da esquerda */
+  .barra-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 82%;
+    max-width: 320px;
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform var(--transicao-padrao);
+    box-shadow: var(--sombra-forte);
+  }
+  .barra-lateral.is-aberta {
+    transform: translateX(0);
+  }
+
+  .topo__menu {
+    display: inline-flex;
+  }
+
+  .grade-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .conteudo {
+    padding: var(--esp-5) var(--esp-4) var(--esp-8);
+  }
+
+  .topo__titulo {
+    font-size: 1.5rem;
+  }
+
+  /* No mobile, o botão grande do topo esconde (o de dentro da view continua) */
+  #btnNovaTransacaoTopo {
+    display: none;
+  }
+}
+
+/* Fundo escurecido quando a gaveta está aberta no mobile */
+.fundo-escuro {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(4, 12, 20, 0.6);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transicao-padrao);
+}
+
+.fundo-escuro.is-visivel {
+  opacity: 1;
+  pointer-events: auto;
+}

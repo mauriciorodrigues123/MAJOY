@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="MAJOY">
+  <!-- Degradê da marca: dourado (canto superior esq.) para verde (canto inferior dir.) -->
+  <defs>
+    <linearGradient id="gradiente-marca" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8c34c" />
+      <stop offset="0.5" stop-color="#9fc84f" />
+      <stop offset="1" stop-color="#2fbf71" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo azul-petróleo -->
+  <rect width="1024" height="1024" fill="#0b1a2a" />
+
+  <!-- Quadrado arredondado com o degradê -->
+  <rect x="196" y="196" width="632" height="632" rx="160" fill="url(#gradiente-marca)" />
+
+  <!-- Letra "M" em traço grosso, na cor de fundo -->
+  <path d="M372 678 L372 352 L512 575 L652 352 L652 678"
+        fill="none" stroke="#0b1a2a" stroke-width="96"
+        stroke-linejoin="miter" stroke-linecap="butt" />
+</svg>

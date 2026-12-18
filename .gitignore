@@ -1,0 +1,13 @@
+# Dependências (instaladas com npm install)
+node_modules/
+
+# Artefatos de ambiente/ferramentas (não fazem parte do app)
+.appdata/
+.localappdata/
+.xdg-config/
+.netlify-config/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
